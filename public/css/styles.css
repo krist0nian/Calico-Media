@@ -1,7 +1,7 @@
 /* Calico Media marketing site */
 @font-face {
   font-family: "Inter";
-  src: url("/css/fonts/Inter_28pt-Regular.ttf") format("truetype");
+  src: url("/css/fonts/Inter_28pt-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -9,7 +9,7 @@
 
 @font-face {
   font-family: "Inter";
-  src: url("/css/fonts/Inter_28pt-Bold.ttf") format("truetype");
+  src: url("/css/fonts/Inter_28pt-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -830,10 +830,6 @@ img {
 @media (max-width: 1020px) {
   .site-header--home .nav-links {
     display: none;
-  }
-
-  .playbook-grid {
-    grid-template-columns: 1fr;
   }
 
   .menu__btn {
