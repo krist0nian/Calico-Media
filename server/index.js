@@ -14,14 +14,13 @@ app.post('/contact', (req, res) => {
   const formLoadedAt = Number(req.body.formLoadedAt);
   const elapsed = Date.now() - formLoadedAt;
 
-  // Silently discard suspected spam.
   if (
     website !== '' ||
     !Number.isFinite(formLoadedAt) ||
+    formLoadedAt <= 0 ||
     elapsed < 3000 ||
     elapsed < 0
   ) {
-    console.log('Contact discarded') // Testing log to verify that sendToSupport is not called for suspected spam
     return res.json({ ok: true });
   }
 
@@ -33,7 +32,6 @@ app.post('/contact', (req, res) => {
     return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
   }
 
-  console.log('Contact accepted, calling sendToSupport'); // Testing log to verify that sendToSupport is called for valid submissions
   sendToSupport({ name, email, message });
   res.json({ ok: true });
 });
