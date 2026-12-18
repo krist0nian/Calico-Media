@@ -10,6 +10,20 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
 app.post('/contact', (req, res) => {
+  const website = String(req.body.website || '').trim();
+  const formLoadedAt = Number(req.body.formLoadedAt);
+  const elapsed = Date.now() - formLoadedAt;
+
+  if (
+    website !== '' ||
+    !Number.isFinite(formLoadedAt) ||
+    formLoadedAt <= 0 ||
+    elapsed < 3000 ||
+    elapsed < 0
+  ) {
+    return res.json({ ok: true });
+  }
+
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
